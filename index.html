@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="./calculator.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+  <div class="calculator-body">
+    <div class="upper">
+      <div class="first-upper">
+        <i class="fa-solid fa-calculator"></i>
+        <p>Calculator</p>
+      </div>
+      <div class="second-upper">
+        <i class="fa-solid fa-minus"></i>
+        <i class="fa-solid fa-window-maximize"></i>
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+    </div>
+
+    <div class="second-row">
+      <div class="left-second-row">
+        <i class="fa-solid fa-bars"></i>
+        <p><b>Standard</b></p>
+        <i class="fa-solid fa-arrows-up-down-left-right"></i>
+      </div>
+      <div class="right-second-row">
+        <i class="fa-solid fa-clock"></i>
+      </div>
+    </div>
+
+    <!-- Input display -->
+    <div class="input-bar">
+      <input type="text" id="screen1" readonly>
+      <input type="text" placeholder="0" id="screen2" readonly>
+    </div>
+
+    <div class="upper-label">
+      <p>MC</p>
+      <p>MR</p>
+      <p>M+</p>
+      <p>M-</p>
+      <p>MS</p>
+      <p>M-</p>
+    </div>
+
+    <!-- Calculator buttons -->
+    <div class="calc-buttons">
+      <div class="button-row">
+        <p>%</p>
+        <p onclick="clearBoth()">CE</p>
+        <p onclick="clearAll()">C</p>
+        <p onclick="deleteone()"><i class="fa-solid fa-delete-left"></i></p>
+      </div>
+      <div class="button-row">
+        <p onclick="operators('1/x')">1/x</p>
+        <p onclick="operators('x^2')">x²</p>
+        <p onclick="operators('√')"><i class="fa-solid fa-square-root-variable"></i></p>
+        <p onclick="operators('/')"><i class="fa-solid fa-divide"></i></p>
+      </div>
+      <div class="button-row">
+        <p onclick="appendValue(7)">7</p>
+        <p onclick="appendValue(8)">8</p>
+        <p onclick="appendValue(9)">9</p>
+        <p onclick="operators('x')">×</p>
+      </div>
+      <div class="button-row">
+        <p onclick="appendValue(4)">4</p>
+        <p onclick="appendValue(5)">5</p>
+        <p onclick="appendValue(6)">6</p>
+        <p onclick="operators('-')">-</p>
+      </div>
+      <div class="button-row">
+        <p onclick="appendValue(1)">1</p>
+        <p onclick="appendValue(2)">2</p>
+        <p onclick="appendValue(3)">3</p>
+        <p onclick="operators('+')">+</p>
+      </div>
+      <div class="button-row">
+        <p><i class="fa-solid fa-plus-minus"></i></p>
+        <p onclick="appendValue(0)">0</p>
+        <p onclick="decimal('.')">.</p>
+        <p onclick="equalsTo()">=</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+  let getfirstVal;
+  let oper = '';
+  let canClear = false;
+  let canCalculate = false;
+
+  function appendValue(num){
+    const screen2 = document.getElementById("screen2");
+    if(canClear){
+      screen2.value = num;
+      canClear = false;
+    } else {
+      screen2.value += num;
+    }
+  }
+
+  function operators(message){
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+
+    getfirstVal = screen2.value;
+    oper = message;
+    canClear = true;
+    canCalculate = true;
+
+    // Special operators execute immediately
+    if(message == '1/x'){
+      screen1.value = "1/(" + getfirstVal + ")";
+      screen2.value = 1 / Number(getfirstVal);
+      oper = '';
+      canClear = true;
+    } else if(message == 'x^2'){
+      screen1.value = "sqr(" + getfirstVal + ")";
+      screen2.value = Math.pow(Number(getfirstVal), 2);
+      oper = '';
+      canClear = true;
+    } else if(message == '√'){
+      screen1.value = "√(" + getfirstVal + ")";
+      screen2.value = Math.sqrt(Number(getfirstVal));
+      oper = '';
+      canClear = true;
+    } else {
+      // Normal + - × ÷
+      screen1.value = getfirstVal + message;
+    }    
+  }
+
+  function equalsTo(){
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+
+    if(oper == '+'){
+      screen1.value = getfirstVal + '+' + screen2.value + '=';
+      screen2.value = Number(getfirstVal) + Number(screen2.value);
+    } else if(oper == '-'){
+      screen1.value = getfirstVal + '-' + screen2.value + '=';
+      screen2.value = Number(getfirstVal) - Number(screen2.value);
+    } else if(oper == 'x'){
+      screen1.value = getfirstVal + '×' + screen2.value + '=';
+      screen2.value = Number(getfirstVal) * Number(screen2.value);
+    } else if(oper == '/'){
+      screen1.value = getfirstVal + '÷' + screen2.value + '=';
+      screen2.value = Number(getfirstVal) / Number(screen2.value);
+    }
+
+    oper = '';
+    canClear = false;
+  }
+
+  function decimal(deci){
+    const screen2 = document.getElementById("screen2");
+    if(!screen2.value.includes(".")){
+      screen2.value += deci;
+    }
+  }
+
+  function clearAll(){
+    document.getElementById('screen2').value = '';
+  }
+
+  function clearBoth(){
+    document.getElementById('screen1').value = '';
+    document.getElementById('screen2').value = '';
+    canClear = false;
+    canCalculate = false;
+    oper = '';
+  }
+
+  function deleteone(){
+    const screen2 = document.getElementById('screen2');
+    screen2.value = screen2.value.slice(0, -1);
+  }
+</script>
+</body>
+</html>
