@@ -1,0 +1,101 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.calculator-body{
+  border: 2px solid black;
+  width: 350px;
+  height: 520px;
+  background-color: #f9eede;
+  box-shadow: 3px 3px 5px 4px gray;
+  margin: auto;
+  margin-top: 50px;
+  border-radius: 10px;
+  padding: 10px;
+}
+.upper{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.first-upper{
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.first-upper p{
+  font-size: 0.9em;
+}
+.second-upper{
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.second-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+.left-second-row{
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.right-second-row{
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.input-bar{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 30px;
+}
+.input-bar input{
+  padding: 6px;
+  width: 90%;
+  margin: auto;
+  border: none;
+  border-radius: 5px;
+  text-align: end;
+}
+
+.upper-label{
+  width: 90%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.upper-label p{
+  font-size: 0.9em;
+  font-weight: 100;
+}
+
+.button-row{
+  width: 96%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  cursor: pointer;
+}
+.button-row p{
+  border: 2px solid green;
+  width: 70px;
+  height: 44px;
+  text-align: center;
+  padding-top: 10px;
+  border-radius: 5px;
+  background-color: white;
+}
